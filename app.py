@@ -598,7 +598,7 @@ st.markdown('<p style="font-size: 1.2rem; color: #64748b; margin-top: -10px;">En
 st.markdown('<div style="height: 2px; background: linear-gradient(90deg, #6366f1 0%, transparent 100%); margin: 20px 0 40px 0;"></div>', unsafe_allow_html=True)
 
 # Tabs Configuration
-tabs = st.tabs(["📄 Evaluation", "👥 Batch Ranking", "📜 History Vault", "💬 Expert AI", "⚙️ Admin"])
+tabs = st.tabs(["📄 Evaluation", "👥 Batch Ranking", "📜 History Vault", "💬 Expert AI", "⚙️ Admin", "📅 Teams Schedule"])
 
 with tabs[0]:
     st.markdown('<h2 class="tab-subheader">📄 Single Resume Evaluation</h2>', unsafe_allow_html=True)
@@ -1043,10 +1043,59 @@ with tabs[4]:
         st.markdown("---")
         st.caption("Advanced system tools are available in the sidebar.")
 
+with tabs[5]:
+    st.markdown('<h2 class="tab-subheader">📅 Interview Scheduler</h2>', unsafe_allow_html=True)
+    st.info("Direct Microsoft Teams integration for instant interview management.")
+    
+    with st.container():
+        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
+        t_col1, t_col2 = st.columns(2)
+        
+        with t_col1:
+            meeting_title = st.text_input("Meeting Subject", placeholder="e.g., Final Interview - Senior Developer")
+            meeting_date = st.date_input("Interview Date")
+            
+        with t_col2:
+            candidate_email = st.text_input("Candidate Email (Optional)", placeholder="email@example.com")
+            meeting_time = st.time_input("Start Time")
+
+        st.markdown("#### 🔗 Teams Deep-Link Generator")
+        st.write("This tool generates a direct protocol link that opens your local Microsoft Teams app to the scheduling dashboard with your details pre-filled.")
+        
+        # URL construction for MS Teams scheduling
+        teams_base_url = "https://teams.microsoft.com/l/meeting/new?"
+        params = []
+        if meeting_title:
+            params.append(f"subject={meeting_title}")
+        if candidate_email:
+            params.append(f"attendees={candidate_email}")
+        
+        final_teams_url = teams_base_url + "&".join(params)
+
+        if st.button("🗓️ Open Teams & Schedule Now", use_container_width=True):
+            st.markdown(f"""
+                <meta http-equiv="refresh" content="0; url={final_teams_url}">
+                <script>window.open('{final_teams_url}', '_blank');</script>
+            """, unsafe_allow_html=True)
+            st.success("Redirecting to Microsoft Teams...")
+            
+        st.markdown('</div>', unsafe_allow_html=True)
+
+    st.markdown("""
+        <div class="glass-card" style="background: rgba(99, 102, 241, 0.03);">
+            <h5>💡 How it works</h5>
+            <p style="font-size: 0.9rem; opacity: 0.8;">
+                Clicking the button above will launch your <b>Microsoft Teams</b> application directly. 
+                The meeting subject and participants will be pre-filled based on your entries above. 
+                This method is secure and does not require sharing your corporate login with the application.
+            </p>
+        </div>
+    """, unsafe_allow_html=True)
+
 # Copyright Footer
 st.markdown("""
     <div style="text-align: center; margin-top: 80px; padding: 40px 20px; border-top: 1px solid #f1f5f9;">
-        <p style="font-size: 13px; font-weight: 600; color: #1e293b; margin-bottom: 4px;">© 2026 Bhadradri Technologies Inc.</p>
-        <p style="font-size: 11px; color: #64748b; letter-spacing: 1px; text-transform: uppercase;">Enterprise Recruitment Intelligence | v1.7.5-PRO</p>
+        <p style="font-size: 13px; font-weight: 600; color: #1e293b; margin-bottom: 4px;">© 2026 Recruitment Intelligence Portal.</p>
+        <p style="font-size: 11px; color: #64748b; letter-spacing: 1px; text-transform: uppercase;">Enterprise Recruitment Intelligence | v2.0.0-ENTERPRISE</p>
     </div>
 """, unsafe_allow_html=True)
