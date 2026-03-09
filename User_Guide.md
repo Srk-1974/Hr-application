@@ -1,4 +1,4 @@
-# ☀️ Recruitment Intelligence Portal | User Guide (v1.7.5-PRO)
+# ☀️ Recruitment Intelligence Portal | User Guide (v2.0.0-ENTERPRISE)
 
 Welcome to the **Enterprise Recruitment Intelligence Portal**. This platform leverages state-of-the-art AI to transform how you assess, rank, and engage with top-tier talent.
 
@@ -63,7 +63,7 @@ Use the **Sidebar Tools** to keep the engine healthy:
 
 ---
 
-## 💡 Pro Tips for v1.7.5-PRO
+## 💡 Pro Tips for v2.0.0-ENTERPRISE
 - **Groq for Speed**: Use Groq models for near-instant analysis of large batches.
 - **Key Cleaning**: The system now automatically cleans API keys (removes quotes/spaces), so you can copy-paste with confidence.
 - **Save Configuration**: Always click **"Save Key"** or **"Save Configuration"** in the Admin tab to ensure your settings persist across reloads.

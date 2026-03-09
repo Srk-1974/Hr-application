@@ -15,7 +15,7 @@ IS_CLOUD = "STREAMLIT_RUNTIME_ENV" in os.environ or "ST_CLOUD_APP" in os.environ
 # Page Config
 st.set_page_config(page_title="Intelligent HR Assistant", layout="wide", page_icon="☀️", initial_sidebar_state="expanded")
 
-# Version: 1.7.5-PRO - Ultra Premium UI (Sync: 2026-02-22)
+# Version: 2.0.0-ENTERPRISE - Ultra Premium UI (Sync: 2026-03-08)
 # Initialize Session States
 if "eval_history" not in st.session_state:
     st.session_state.eval_history = []
@@ -548,9 +548,9 @@ with st.sidebar:
         </div>
     """, unsafe_allow_html=True)
     
-    st.markdown("## 🛡️ HR Core v1.7.5-PRO")
+    st.markdown("## 🛡️ HR Core v2.0.0-ENTERPRISE")
     st.caption("🟢 Neural Network Active")
-    st.caption("🔄 Last Updated: Feb 22, 2026")
+    st.caption("🔄 Last Updated: March 08, 2026")
     if st.button("🚪 Logout"):
         # Clear all session state to force a full reset to defaults upon next login
         for key in list(st.session_state.keys()):
